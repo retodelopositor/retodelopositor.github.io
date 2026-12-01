@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto diario del opositor</title>
+<meta name="description" content="5 preguntas de Constitución al día para opositores de Justicia (Tramitación, Auxilio y Gestión). Con explicación, artículo y racha. Gratis y sin registro.">
+<meta property="og:title" content="Reto diario del opositor · Justicia">
+<meta property="og:description" content="5 preguntas de Constitución al día, con explicación y artículo. Gratis y sin registro.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://retodelopositor.github.io/">
+<meta name="theme-color" content="#9b1c2e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%239b1c2e'/%3E%3Ctext x='32' y='42' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3ERD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sereno, exigente, de opositor a opositor; frases cortas.
+   IDEA: la hoja de respuestas de un examen tipo test (burbujas A–D) bajo el sello del juzgado.
+   PICTURE: la propia hoja de examen, grande, con las 5 casillas del día.
+   COLOUR and TYPE: lacre de sello #9b1c2e, papel blanco, tinta casi negra; Archivo + Inter.
+   LAYOUT: banda de lacre con día y racha; debajo, una sola columna con la hoja. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141118);--ink:light-dark(#1b1726,#f2eff6);--mute:light-dark(#5d5868,#b3adbd);
+--seal:light-dark(#9b1c2e,#7d1626);--sealInk:#fff;--line:light-dark(#dcd8e2,#3a3443);
+--card:light-dark(#ffffff,#1c1822);--ok:light-dark(#1d7556,#46b58c);--ko:light-dark(#b3261e,#ef6b62);
+--okBg:light-dark(#e6f3ee,#16322a);--koBg:light-dark(#fbe9e7,#3a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(22px,4vw,44px) max(5vw,16px)}
+header{background:var(--seal);color:var(--sealInk)}
+.top{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(30px,5vw,44px);font-weight:800}
+header p{margin:6px 0 0;opacity:.9;font-size:15px}
+.stats{display:flex;gap:22px}
+.stat b{display:block;font:800 clamp(28px,5vw,38px)/1 Archivo,sans-serif}
+.stat span{font-size:13px;opacity:.85}
+main{max-width:760px;margin:0 auto}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3.5vw,32px);
+box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(30,10,20,.45)}
+.dots{display:flex;gap:8px;margin-bottom:18px}
+.dot{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.dot.ok{background:var(--ok)}.dot.ko{background:var(--ko)}.dot.now{background:var(--ink)}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.q{font:600 clamp(19px,2.6vw,23px)/1.3 Archivo,sans-serif;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--line);
+border-radius:10px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--seal);outline-offset:2px}
+.bub{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--mute);display:grid;place-items:center;
+font:600 13px Inter,sans-serif;color:var(--mute)}
+.opt.ok{border-color:var(--ok);background:var(--okBg)}.opt.ok .bub{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.ko{border-color:var(--ko);background:var(--koBg)}.opt.ko .bub{background:var(--ko);border-color:var(--ko);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:16px;padding:14px 16px;border-radius:10px;background:light-dark(#f5f3f7,#221d29);font-size:15px}
+.exp b{display:block;margin-bottom:2px}
+.ref{font-size:13px;color:var(--mute);margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;
+background:var(--seal);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.score{font:800 clamp(48px,10vw,72px)/1 Archivo,sans-serif;margin:6px 0}
+.grid{font-size:28px;letter-spacing:4px;margin:4px 0 10px}
+.note{font-size:13px;color:var(--mute)}
+.cta{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.cta h2{font-size:22px;margin-bottom:6px}
+footer{width:min(760px,100% - 2*max(5vw,16px));margin:0 auto;padding:0 0 40px;font-size:13px;color:var(--mute)}
+.hide{display:none}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+@media(max-width:600px){.top{align-items:start}.stats{gap:18px}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="top">
+  <div><h1>Reto diario del opositor</h1><p>Justicia · 5 preguntas de Constitución al día</p></div>
+  <div class="stats">
+   <div class="stat"><b id="dayNo">–</b><span>Reto nº</span></div>
+   <div class="stat"><b id="streak">0</b><span>Días de racha</span></div>
+  </div>
+ </div>
+</header>
+<div class="band"><main><section class="sheet" id="sheet" aria-live="polite"></section></main></div>
+<footer>Preguntas basadas en la Constitución Española, texto consolidado del BOE (última modificación: 20/05/2026). Recurso no oficial; para fines jurídicos, consulta el BOE. Tu racha se guarda solo en este navegador.</footer>
+<script>
+{
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSdJ9tY-yfBp0KndZmgSfqqx-FT2LyI5hbbTHYbvNR4ZI5uZOw/viewform';   // enlace al formulario de aviso (Tally / Google Forms)
+const SHARE_URL='https://retodelopositor.github.io/';  // enlace público del reto
+const START=new Date(2026,11,1);
+const L='ABCD';
+const BANK=[
+[
+{q:'La forma política del Estado español es…',o:['República federal','Monarquía parlamentaria','Monarquía constitucional','Estado autonómico'],a:1,r:'Art. 1.3 CE',e:'El art. 1.3 lo dice literalmente: «La forma política del Estado español es la Monarquía parlamentaria».'},
+{q:'¿A qué edad son mayores de edad los españoles según la Constitución?',o:['16 años','17 años','18 años','21 años'],a:2,r:'Art. 12 CE',e:'«Los españoles son mayores de edad a los dieciocho años.»'},
+{q:'¿Qué artículo proclama que los españoles son iguales ante la ley?',o:['Art. 9','Art. 10','Art. 14','Art. 24'],a:2,r:'Art. 14 CE',e:'El art. 14 recoge la igualdad ante la ley y la prohibición de discriminación.'},
+{q:'Según el art. 3.1, respecto al castellano todos los españoles tienen…',o:['El derecho a conocerlo y el deber de usarlo','El deber de conocerlo y el derecho a usarlo','Solo el derecho a usarlo','El deber de conocerlo y de usarlo'],a:1,r:'Art. 3.1 CE',e:'Deber de conocerlo y derecho a usarlo: es un clásico que se invierte en los exámenes.'},
+{q:'En la bandera de España, la franja amarilla es…',o:['Igual de ancha que cada roja','De doble anchura que cada una de las rojas','De triple anchura que cada roja','La mitad de ancha que cada roja'],a:1,r:'Art. 4.1 CE',e:'Tres franjas horizontales, roja, amarilla y roja, siendo la amarilla de doble anchura que cada una de las rojas.'}
+],[
+{q:'¿Cuántas veces se ha reformado la Constitución de 1978?',o:['Dos','Tres','Cuatro','Cinco'],a:2,r:'Reformas de 1992, 2011, 2024 y 2026',e:'Art. 13.2 (1992), art. 135 (2011), art. 49 (2024) y art. 69.3 (2026). Muchos temarios todavía dicen «tres».'},
+{q:'La detención preventiva, en todo caso, no puede superar…',o:['24 horas','48 horas','72 horas','5 días'],a:2,r:'Art. 17.2 CE',e:'Plazo máximo de setenta y dos horas; después, libertad o disposición de la autoridad judicial.'},
+{q:'¿Entre cuántos Diputados puede tener el Congreso según la Constitución?',o:['Entre 250 y 350','Entre 300 y 400','Entre 350 y 450','Exactamente 350'],a:1,r:'Art. 68.1 CE',e:'La Constitución fija la horquilla 300–400; la cifra de 350 la fija la ley electoral (LOREG).'},
+{q:'¿Cuántos Senadores se eligen en cada provincia?',o:['Dos','Tres','Cuatro','Cinco'],a:2,r:'Art. 69.2 CE',e:'Cuatro por provincia, por sufragio universal, libre, igual, directo y secreto.'},
+{q:'La reforma constitucional publicada en el BOE el 20 de mayo de 2026 modificó el artículo…',o:['13.2','49','69.3','135'],a:2,r:'Art. 69.3 CE',e:'Es la cuarta reforma: permite que Formentera elija un senador propio, separado de Ibiza.'}
+],[
+{q:'¿Cuántos miembros componen el Tribunal Constitucional?',o:['9','10','12','15'],a:2,r:'Art. 159.1 CE',e:'Doce, nombrados por el Rey: 4 a propuesta del Congreso, 4 del Senado, 2 del Gobierno y 2 del CGPJ.'},
+{q:'Los miembros del Tribunal Constitucional son designados por un período de…',o:['Cinco años','Seis años','Nueve años','Doce años'],a:2,r:'Art. 159.3 CE',e:'Nueve años, y se renuevan por terceras partes cada tres.'},
+{q:'Además de su Presidente, el Consejo General del Poder Judicial lo integran…',o:['12 miembros por 9 años','20 miembros por 5 años','20 miembros por 4 años','15 miembros por 5 años'],a:1,r:'Art. 122.3 CE',e:'Veinte miembros nombrados por el Rey por un período de cinco años.'},
+{q:'Según el art. 117.1, la justicia emana del…',o:['Rey','Pueblo','Poder Judicial','Estado'],a:1,r:'Art. 117.1 CE',e:'Emana del pueblo y se administra en nombre del Rey por Jueces y Magistrados.'},
+{q:'¿Cuál es el órgano jurisdiccional superior en todos los órdenes, salvo en materia de garantías constitucionales?',o:['Tribunal Constitucional','Audiencia Nacional','Tribunal Supremo','Consejo General del Poder Judicial'],a:2,r:'Art. 123.1 CE',e:'El Tribunal Supremo, con jurisdicción en toda España.'}
+],[
+{q:'El Fiscal General del Estado es nombrado por el Rey a propuesta del…',o:['Congreso, oído el Gobierno','Gobierno, oído el CGPJ','CGPJ, oído el Gobierno','Ministerio de Justicia, oído el Senado'],a:1,r:'Art. 124.4 CE',e:'A propuesta del Gobierno, oído el Consejo General del Poder Judicial.'},
+{q:'El Defensor del Pueblo es alto comisionado de…',o:['El Gobierno','Las Cortes Generales','El Tribunal Constitucional','El Rey'],a:1,r:'Art. 54 CE',e:'Alto comisionado de las Cortes Generales, designado por estas.'},
+{q:'Según el art. 125, los ciudadanos pueden participar en la Administración de Justicia mediante…',o:['La institución del Jurado','El Defensor del Pueblo','El Ministerio Fiscal','El Consejo General del Poder Judicial'],a:0,r:'Art. 125 CE',e:'El art. 125 menciona la acción popular y la institución del Jurado.'},
+{q:'Según el art. 120.2, el procedimiento será predominantemente…',o:['Escrito, sobre todo en materia civil','Oral, sobre todo en materia criminal','Oral en todas las materias','Escrito, salvo en materia laboral'],a:1,r:'Art. 120.2 CE',e:'«El procedimiento será predominantemente oral, sobre todo en materia criminal.»'},
+{q:'Mientras estén en activo, jueces, magistrados y fiscales NO pueden…',o:['Pertenecer a asociaciones profesionales','Pertenecer a partidos políticos o sindicatos','Ejercer el derecho de voto','Publicar obras jurídicas'],a:1,r:'Art. 127.1 CE',e:'Tampoco pueden desempeñar otros cargos públicos. Las asociaciones profesionales sí están permitidas.'}
+],[
+{q:'Si el candidato a Presidente no obtiene mayoría absoluta en la primera votación, se vota de nuevo…',o:['24 h después, por mayoría simple','48 h después, por mayoría simple','48 h después, por mayoría absoluta','Una semana después, por mayoría simple'],a:1,r:'Art. 99.3 CE',e:'Nueva votación cuarenta y ocho horas después; basta la mayoría simple.'},
+{q:'Si pasan dos meses desde la primera votación de investidura sin Presidente, el Rey…',o:['Nombra al candidato más votado','Disuelve ambas Cámaras y convoca elecciones','Convoca un referéndum','Prorroga el plazo un mes'],a:1,r:'Art. 99.5 CE',e:'Disuelve ambas Cámaras y convoca nuevas elecciones con el refrendo del Presidente del Congreso.'},
+{q:'¿En qué plazo debe el Congreso convalidar o derogar un Decreto-ley?',o:['15 días','30 días','45 días','2 meses'],a:1,r:'Art. 86.2 CE',e:'En los treinta días siguientes a su promulgación.'},
+{q:'Aprobar, modificar o derogar una ley orgánica exige…',o:['Mayoría simple del Congreso','Mayoría absoluta del Congreso en una votación final sobre el conjunto','Tres quintos de cada Cámara','Dos tercios del Congreso'],a:1,r:'Art. 81.2 CE',e:'Mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.'},
+{q:'El Rey es el Jefe del Estado, símbolo de su…',o:['Soberanía y poder','Unidad y permanencia','Autoridad y continuidad','Historia y tradición'],a:1,r:'Art. 56.1 CE',e:'«…símbolo de su unidad y permanencia, arbitra y modera el funcionamiento regular de las instituciones.»'}
+],[
+{q:'La reforma constitucional por el procedimiento ordinario exige aprobación por…',o:['Mayoría absoluta de cada Cámara','Tres quintos de cada una de las Cámaras','Dos tercios del Congreso','Mayoría simple y referéndum'],a:1,r:'Art. 167.1 CE',e:'Tres quintos de cada una de las Cámaras.'},
+{q:'Una reforma que afecte al Título II (La Corona) exige aprobar el principio por…',o:['Tres quintos de cada Cámara','Dos tercios de cada Cámara y disolución inmediata de las Cortes','Mayoría absoluta y referéndum facultativo','Unanimidad del Congreso'],a:1,r:'Art. 168.1 CE',e:'Procedimiento agravado: dos tercios de cada Cámara y disolución inmediata de las Cortes.'},
+{q:'El estado de alarma lo declara el Gobierno por un plazo máximo de…',o:['Quince días','Treinta días','Sesenta días','Noventa días'],a:0,r:'Art. 116.2 CE',e:'Quince días, dando cuenta al Congreso, sin cuya autorización no puede prorrogarse.'},
+{q:'Según el texto del art. 15, la pena de muerte…',o:['Está abolida sin excepciones','Queda abolida, salvo lo que dispongan las leyes penales militares para tiempos de guerra','Se permite en delitos de terrorismo','No se menciona en la Constitución'],a:1,r:'Art. 15 CE',e:'El texto constitucional mantiene esa salvedad, aunque la LO 11/1995 la suprimió también en tiempo de guerra.'},
+{q:'¿Qué artículo reconoce el derecho a la tutela efectiva de jueces y tribunales?',o:['Art. 14','Art. 17','Art. 24','Art. 53'],a:2,r:'Art. 24.1 CE',e:'Tutela judicial efectiva, sin que pueda producirse indefensión.'}
+],[
+{q:'El recurso de amparo se interpone ante…',o:['El Tribunal Supremo','El Defensor del Pueblo','El Tribunal Constitucional','La Audiencia Nacional'],a:2,r:'Arts. 53.2 y 161.1.b CE',e:'Ante el Tribunal Constitucional, para los derechos del art. 14, la Sección 1.ª del Capítulo II y la objeción de conciencia.'},
+{q:'¿Qué artículo reconoce y garantiza el derecho a la autonomía de las nacionalidades y regiones?',o:['Art. 1','Art. 2','Art. 137','Art. 143'],a:1,r:'Art. 2 CE',e:'Junto a la indisoluble unidad de la Nación española y la solidaridad entre todas ellas.'},
+{q:'La moción de censura debe proponerla, al menos…',o:['Una quinta parte de los Diputados','Una décima parte de los Diputados','Un tercio de los Diputados','50 Diputados'],a:1,r:'Art. 113.2 CE',e:'La décima parte de los Diputados, y debe incluir un candidato a la Presidencia del Gobierno.'},
+{q:'Las Cortes Generales están formadas por…',o:['Congreso y Gobierno','Congreso y Senado','Senado y Tribunal Constitucional','Congreso, Senado y Defensor del Pueblo'],a:1,r:'Art. 66.1 CE',e:'Representan al pueblo español y las forman el Congreso de los Diputados y el Senado.'},
+{q:'¿Cuál de estos NO es un valor superior del ordenamiento según el art. 1.1?',o:['Libertad','Justicia','Pluralismo político','Solidaridad'],a:3,r:'Art. 1.1 CE',e:'Son cuatro: libertad, justicia, igualdad y pluralismo político. La solidaridad aparece en el art. 2.'}
+]];
+const sheet=document.getElementById('sheet');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=new Date();today.setHours(0,0,0,0);
+const dayIdx=Math.max(0,Math.round((today-START)/864e5));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const key=ymd(today);
+const qs=BANK[dayIdx%BANK.length];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let st=store.get('reto-'+key,{ans:[]});
+let meta=store.get('reto-meta',{streak:0,last:null});
+let i=st.ans.length,shown=false;
+document.getElementById('dayNo').textContent=dayIdx+1;
+const dias=n=>n+(n===1?' día':' días');
+const yest=new Date(today);yest.setDate(yest.getDate()-1);const yKey=ymd(yest);
+if(meta.last!==key&&meta.last!==yKey)meta.streak=0;
+document.getElementById('streak').textContent=meta.streak;
+function dots(){return '<div class="dots">'+qs.map((_,k)=>{const a=st.ans[k];
+ const c=a===undefined?(k===i?'now':''):(a===qs[k].a?'ok':'ko');return '<div class="dot '+c+'"></div>'}).join('')+'</div>'}
+function renderQ(){
+ const q=qs[i];
+ sheet.innerHTML=dots()+'<div class="meta"><span>Pregunta '+(i+1)+' de 5</span><span>'+esc(q.r)+'</span></div>'+
+ '<p class="q">'+esc(q.q)+'</p><div class="opts">'+q.o.map((t,k)=>
+ '<button class="opt" data-k="'+k+'"><span class="bub">'+L[k]+'</span><span>'+esc(t)+'</span></button>').join('')+'</div><div id="after"></div>';
+ sheet.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
+ shown=false;
+}
+function pick(k){
+ if(shown)return;shown=true;const q=qs[i];
+ st.ans.push(k);store.set('reto-'+key,st);
+ sheet.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const n=+b.dataset.k;
+  if(n===q.a)b.classList.add('ok');else if(n===k)b.classList.add('ko')});
+ const good=k===q.a;
+ sheet.querySelector('.dots').outerHTML=dots();
+ document.getElementById('after').innerHTML='<div class="exp"><b>'+(good?'Correcto.':'No es esa.')+'</b>'+esc(q.e)+
+ '<div class="ref">'+esc(q.r)+'</div></div><div class="row"><button class="btn" id="next">'+(i<4?'Siguiente pregunta':'Ver resultado')+'</button></div>';
+ const nb=document.getElementById('next');nb.addEventListener('click',()=>{i++;i<5?renderQ():finish()});nb.focus();
+}
+function finish(){
+ if(meta.last!==key){meta.streak=(meta.last===yKey?meta.streak:0)+1;meta.last=key;store.set('reto-meta',meta)}
+ document.getElementById('streak').textContent=meta.streak;
+ const hits=st.ans.filter((a,k)=>a===qs[k].a).length;
+ const grid=st.ans.map((a,k)=>a===qs[k].a?'🟩':'🟥').join('');
+ const msg=hits===5?'Pleno. Así se aprueba.':hits>=3?'Buen día. Repasa las que fallaste.':'Hoy toca repasar. Mañana, más.';
+ sheet.innerHTML=dots()+'<div class="meta"><span>Reto nº '+(dayIdx+1)+'</span><span>Racha: '+dias(meta.streak)+'</span></div>'+
+ '<div class="score">'+hits+'/5</div><div class="grid" aria-label="'+hits+' aciertos de 5">'+grid+'</div><p>'+msg+'</p>'+
+ '<div class="row"><button class="btn" id="share">Copiar resultado para compartir</button><button class="btn alt" id="review">Repasar respuestas</button></div>'+
+ '<p class="note" id="copied"></p><p class="note">Nuevo reto en <span id="cd"></span>.</p>'+
+ '<div class="cta"><h2>¿Quieres el temario completo así?</h2><p>Estoy preparando una app con test de todo el temario de Tramitación y Auxilio Judicial, actualizada en cuanto cambia una ley en el BOE.</p>'+
+ (FORM_URL?'<a class="btn" href="'+esc(FORM_URL)+'" target="_blank" rel="noopener">Avísame cuando salga</a>':'<p class="note">El aviso de lanzamiento se abrirá muy pronto.</p>')+'</div>';
+ document.getElementById('share').addEventListener('click',async()=>{
+  const txt='Reto diario del opositor · Justicia nº'+(dayIdx+1)+'\n'+grid+' '+hits+'/5\nRacha: '+dias(meta.streak)+' 🔥'+(SHARE_URL?'\n'+SHARE_URL:'');
+  const out=document.getElementById('copied');
+  try{await navigator.clipboard.writeText(txt);out.textContent='Copiado. Pégalo en tu grupo de opositores.'}
+  catch(e){out.textContent=txt}
+ });
+ document.getElementById('review').addEventListener('click',review);
+ tick();
+}
+function review(){
+ sheet.innerHTML='<h2 style="font-size:22px;margin-bottom:14px">Tus respuestas de hoy</h2>'+qs.map((q,k)=>{const a=st.ans[k],ok=a===q.a;
+  return '<div class="exp"><b>'+(k+1)+'. '+esc(q.q)+'</b>'+(ok?'Acertaste: ':'Respondiste «'+esc(q.o[a])+'». Correcta: ')+
+  '«'+esc(q.o[q.a])+'». '+esc(q.e)+'<div class="ref">'+esc(q.r)+'</div></div>'}).join('')+
+  '<div class="row"><button class="btn" id="back">Volver al resultado</button></div>';
+ document.getElementById('back').addEventListener('click',finish);
+}
+let timer;
+function tick(){clearInterval(timer);const up=()=>{const el=document.getElementById('cd');if(!el){clearInterval(timer);return}
+ const n=new Date();const m=new Date(n);m.setHours(24,0,0,0);const s=Math.max(0,Math.floor((m-n)/1000));
+ el.textContent=Math.floor(s/3600)+' h '+String(Math.floor(s%3600/60)).padStart(2,'0')+' min'};up();timer=setInterval(up,30000)}
+i<5?renderQ():finish();
+}
+</script>
+</body>
+</html>
