@@ -91,6 +91,7 @@ const SHARE_URL='https://retodelopositor.github.io/';  // enlace público del re
 const START=new Date(2026,11,1);
 const LOG='https://docs.google.com/forms/d/e/1FAIpQLSeFnBG75cgqVZP0a4dccrg0Fe9qO-L7SAILGrgwpFw6yIbg7w/formResponse';
 const L='ABCD';
+const ord=seed=>{const r=[0,1,2,3];let x=seed*7919+104729;for(let j=3;j>0;j--){x=(x*9301+49297)%233280;const t=Math.floor(x/233280*(j+1));[r[j],r[t]]=[r[t],r[j]]}return r};
 const BANK=[
 [
 {q:'La forma política del Estado español es…',o:['República federal','Monarquía parlamentaria','Monarquía constitucional','Estado autonómico'],a:1,r:'Art. 1.3 CE',e:'El art. 1.3 lo dice literalmente: «La forma política del Estado español es la Monarquía parlamentaria».'},
@@ -134,6 +135,48 @@ const BANK=[
 {q:'La moción de censura debe proponerla, al menos…',o:['Una quinta parte de los Diputados','Una décima parte de los Diputados','Un tercio de los Diputados','50 Diputados'],a:1,r:'Art. 113.2 CE',e:'La décima parte de los Diputados, y debe incluir un candidato a la Presidencia del Gobierno.'},
 {q:'Las Cortes Generales están formadas por…',o:['Congreso y Gobierno','Congreso y Senado','Senado y Tribunal Constitucional','Congreso, Senado y Defensor del Pueblo'],a:1,r:'Art. 66.1 CE',e:'Representan al pueblo español y las forman el Congreso de los Diputados y el Senado.'},
 {q:'¿Cuál de estos NO es un valor superior del ordenamiento según el art. 1.1?',o:['Libertad','Justicia','Pluralismo político','Solidaridad'],a:3,r:'Art. 1.1 CE',e:'Son cuatro: libertad, justicia, igualdad y pluralismo político. La solidaridad aparece en el art. 2.'}
+],[
+{q:'Según el art. 6, la estructura interna y el funcionamiento de los partidos políticos deben ser…',o:['Transparentes','Democráticos','Públicos','Plurales'],a:1,r:'Art. 6 CE',e:'«Su estructura interna y funcionamiento deberán ser democráticos.»'},
+{q:'¿Qué artículo se refiere a los sindicatos de trabajadores y las asociaciones empresariales?',o:['Art. 6','Art. 7','Art. 8','Art. 9'],a:1,r:'Art. 7 CE',e:'El art. 7 dice que contribuyen a la defensa y promoción de los intereses económicos y sociales que les son propios.'},
+{q:'Según el art. 8.1, las Fuerzas Armadas están constituidas por…',o:['El Ejército de Tierra y la Armada','El Ejército de Tierra, la Armada y el Ejército del Aire','Los tres Ejércitos y la Guardia Civil','Los tres Ejércitos y la Policía Nacional'],a:1,r:'Art. 8.1 CE',e:'El Ejército de Tierra, la Armada y el Ejército del Aire. La Guardia Civil no aparece en el art. 8.'},
+{q:'¿Cuál de estos principios NO aparece en el art. 9.3?',o:['Legalidad','Jerarquía normativa','Interdicción de la arbitrariedad de los poderes públicos','Separación de poderes'],a:3,r:'Art. 9.3 CE',e:'El art. 9.3 garantiza legalidad, jerarquía normativa, publicidad de las normas, irretroactividad, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad.'},
+{q:'¿Qué texto cita expresamente el art. 10.2 para interpretar los derechos fundamentales?',o:['La Carta de las Naciones Unidas','El Convenio Europeo de Derechos Humanos','La Declaración Universal de Derechos Humanos','La Carta de Derechos Fundamentales de la UE'],a:2,r:'Art. 10.2 CE',e:'La Declaración Universal de Derechos Humanos y los tratados y acuerdos internacionales ratificados por España.'}
+],[
+{q:'Según el art. 11.2, ¿quién no puede ser privado de su nacionalidad?',o:['Ningún español','Ningún español de origen','Ningún español mayor de edad','Ningún español residente en España'],a:1,r:'Art. 11.2 CE',e:'«Ningún español de origen podrá ser privado de su nacionalidad.»'},
+{q:'Por reciprocidad, los extranjeros pueden tener derecho de sufragio activo y pasivo en las elecciones…',o:['Generales','Autonómicas','Municipales','Al Senado'],a:2,r:'Art. 13.2 CE',e:'Solo en las municipales. Este apartado se reformó en 1992 para añadir el sufragio pasivo.'},
+{q:'Según el art. 16.2, nadie podrá ser obligado a declarar sobre su…',o:['Patrimonio','Ideología, religión o creencias','Afiliación sindical','Domicilio'],a:1,r:'Art. 16.2 CE',e:'«Nadie podrá ser obligado a declarar sobre su ideología, religión o creencias.»'},
+{q:'Sin consentimiento del titular ni resolución judicial, se puede entrar en un domicilio…',o:['Nunca','En caso de flagrante delito','Con orden del Ministerio Fiscal','Durante el estado de alarma'],a:1,r:'Art. 18.2 CE',e:'Ninguna entrada o registro sin consentimiento o resolución judicial, salvo en caso de flagrante delito.'},
+{q:'El secuestro de publicaciones, grabaciones y otros medios de información solo puede acordarse…',o:['Por orden del Gobierno','En virtud de resolución judicial','Por el Ministerio Fiscal','Por la autoridad gubernativa'],a:1,r:'Art. 20.5 CE',e:'Solo en virtud de resolución judicial.'}
+],[
+{q:'Las reuniones en lugares de tránsito público y las manifestaciones requieren…',o:['Autorización previa','Comunicación previa a la autoridad','Autorización judicial','Nada, son libres sin más'],a:1,r:'Art. 21.2 CE',e:'Comunicación previa, no autorización. La autoridad solo puede prohibirlas si hay razones fundadas de alteración del orden público.'},
+{q:'Según el art. 22.5, se prohíben las asociaciones…',o:['Secretas y de carácter paramilitar','Religiosas','Sin ánimo de lucro','Políticas no inscritas'],a:0,r:'Art. 22.5 CE',e:'«Se prohíben las asociaciones secretas y las de carácter paramilitar.»'},
+{q:'Las penas privativas de libertad y las medidas de seguridad estarán orientadas hacia…',o:['El castigo del delito','La reeducación y reinserción social','La protección de la víctima','La prevención general'],a:1,r:'Art. 25.2 CE',e:'Hacia la reeducación y reinserción social, y no podrán consistir en trabajos forzados.'},
+{q:'¿En qué ámbito prohíbe el art. 26 los Tribunales de Honor?',o:['Solo en el ámbito militar','En la Administración civil y las organizaciones profesionales','En todo el sector público','En los colegios profesionales únicamente'],a:1,r:'Art. 26 CE',e:'En el ámbito de la Administración civil y de las organizaciones profesionales.'},
+{q:'Según el art. 27.4, la enseñanza básica es…',o:['Obligatoria','Gratuita','Obligatoria y gratuita','Obligatoria hasta los 18 años'],a:2,r:'Art. 27.4 CE',e:'«La enseñanza básica es obligatoria y gratuita.»'}
+],[
+{q:'¿Qué artículo reconoce el derecho a la huelga de los trabajadores?',o:['Art. 27','Art. 28','Art. 35','Art. 37'],a:1,r:'Art. 28.2 CE',e:'El art. 28.2 reconoce la huelga para la defensa de sus intereses. El 37 trata la negociación colectiva.'},
+{q:'Según el art. 29.1, el derecho de petición se ejerce…',o:['Solo individualmente y por escrito','Individual y colectivamente, por escrito','Individual y colectivamente, por escrito u oralmente','Solo de forma colectiva'],a:1,r:'Art. 29.1 CE',e:'Derecho de petición individual y colectiva, por escrito, en la forma y con los efectos que determine la ley.'},
+{q:'Según el art. 32.1, el hombre y la mujer tienen derecho a contraer matrimonio con…',o:['Plena igualdad jurídica','Libre consentimiento','Plena capacidad civil','Igualdad de derechos y deberes'],a:0,r:'Art. 32.1 CE',e:'«…con plena igualdad jurídica.»'},
+{q:'Según el art. 37.1, la ley garantizará la fuerza vinculante de…',o:['Los convenios colectivos','Los contratos de trabajo','Los laudos arbitrales','Los acuerdos de huelga'],a:0,r:'Art. 37.1 CE',e:'Garantiza el derecho a la negociación colectiva laboral y la fuerza vinculante de los convenios.'},
+{q:'La ley que regule los derechos del Capítulo II del Título I debe respetar en todo caso su…',o:['Desarrollo reglamentario','Contenido esencial','Carácter orgánico','Interpretación conforme'],a:1,r:'Art. 53.1 CE',e:'Solo por ley, que en todo caso deberá respetar su contenido esencial, podrá regularse su ejercicio.'}
+],[
+{q:'La Corona de España es hereditaria en los sucesores de…',o:['S. M. Don Felipe VI','S. M. Don Juan Carlos I de Borbón','S. M. Don Juan de Borbón','S. M. Don Alfonso XIII'],a:1,r:'Art. 57.1 CE',e:'En los sucesores de S. M. Don Juan Carlos I de Borbón, legítimo heredero de la dinastía histórica.'},
+{q:'Según el art. 56.3, la persona del Rey…',o:['Responde ante las Cortes','Es inviolable y no está sujeta a responsabilidad','Solo responde ante el Tribunal Supremo','Es inviolable salvo en materia penal'],a:1,r:'Art. 56.3 CE',e:'Es inviolable y no está sujeta a responsabilidad; sus actos están siempre refrendados.'},
+{q:'De los actos del Rey son responsables…',o:['El propio Rey','Las personas que los refrenden','El Consejo de Estado','Las Cortes Generales'],a:1,r:'Art. 64.2 CE',e:'«De los actos del Rey serán responsables las personas que los refrenden.»'},
+{q:'¿Qué órgano es competente en las causas contra Diputados y Senadores?',o:['El Tribunal Constitucional','La Audiencia Nacional','La Sala de lo Penal del Tribunal Supremo','El Tribunal Superior de Justicia de su comunidad'],a:2,r:'Art. 71.3 CE',e:'La Sala de lo Penal del Tribunal Supremo.'},
+{q:'Los dos períodos ordinarios de sesiones de las Cámaras son…',o:['Enero a junio y septiembre a diciembre','Septiembre a diciembre y febrero a junio','Octubre a diciembre y febrero a julio','Septiembre a enero y marzo a junio'],a:1,r:'Art. 73.1 CE',e:'De septiembre a diciembre y de febrero a junio.'}
+],[
+{q:'¿Cuántas firmas acreditadas exige como mínimo la iniciativa legislativa popular?',o:['250.000','500.000','750.000','1.000.000'],a:1,r:'Art. 87.3 CE',e:'No menos de 500.000. No cabe en materias de ley orgánica, tributarias, internacionales ni en la prerrogativa de gracia.'},
+{q:'Para vetar un proyecto de ley, el Senado necesita…',o:['Mayoría simple, en un mes','Mayoría absoluta, en dos meses','Tres quintos, en dos meses','Mayoría absoluta, en un mes'],a:1,r:'Art. 90.2 CE',e:'Mayoría absoluta, en el plazo de dos meses desde que recibe el texto.'},
+{q:'El referéndum consultivo lo convoca el Rey, a propuesta del Presidente del Gobierno…',o:['Previamente autorizada por el Congreso','Previo dictamen del Consejo de Estado','Previamente autorizada por las Cortes Generales','Sin necesidad de autorización'],a:0,r:'Art. 92.2 CE',e:'Previamente autorizada por el Congreso de los Diputados.'},
+{q:'Según el art. 98.1, el Gobierno se compone de…',o:['Presidente y Ministros','Presidente, Vicepresidentes en su caso, Ministros y demás miembros que establezca la ley','Presidente, Ministros y Secretarios de Estado','Presidente, Vicepresidentes y Delegados del Gobierno'],a:1,r:'Art. 98.1 CE',e:'Presidente, Vicepresidentes en su caso, Ministros y los demás miembros que establezca la ley.'},
+{q:'¿Cuál de estos NO es un caso de cese del Gobierno del art. 101.1?',o:['Celebración de elecciones generales','Pérdida de la confianza parlamentaria','Dimisión o fallecimiento de su Presidente','Dimisión de un Ministro'],a:3,r:'Art. 101.1 CE',e:'Cesa tras elecciones generales, por pérdida de la confianza parlamentaria o por dimisión o fallecimiento de su Presidente.'}
+],[
+{q:'Según el art. 117.5, el principio de ___ es la base de la organización y funcionamiento de los Tribunales.',o:['Independencia judicial','Unidad jurisdiccional','Exclusividad jurisdiccional','Inamovilidad'],a:1,r:'Art. 117.5 CE',e:'«El principio de unidad jurisdiccional es la base de la organización y funcionamiento de los Tribunales.»'},
+{q:'La justicia es gratuita, en todo caso, para…',o:['Todos los ciudadanos','Quienes acrediten insuficiencia de recursos para litigar','Los procesos penales','Los menores de edad'],a:1,r:'Art. 119 CE',e:'Cuando lo disponga la ley y, en todo caso, para quienes acrediten insuficiencia de recursos para litigar.'},
+{q:'Los daños por error judicial o por funcionamiento anormal de la Administración de Justicia dan derecho a indemnización a cargo de…',o:['El juez responsable','El Estado','El Consejo General del Poder Judicial','La comunidad autónoma'],a:1,r:'Art. 121 CE',e:'A cargo del Estado, conforme a la ley.'},
+{q:'El Presidente del Tribunal Constitucional es nombrado por un período de…',o:['Dos años','Tres años','Cuatro años','Nueve años'],a:1,r:'Art. 160 CE',e:'Por el Rey, entre sus miembros, a propuesta del Tribunal en pleno, por tres años.'},
+{q:'Según el art. 137, el Estado se organiza territorialmente en…',o:['Comunidades Autónomas y municipios','Municipios, provincias y Comunidades Autónomas','Provincias y regiones','Nacionalidades y regiones'],a:1,r:'Art. 137 CE',e:'En municipios, en provincias y en las Comunidades Autónomas que se constituyan.'}
 ]];
 const sheet=document.getElementById('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -158,8 +201,8 @@ function dots(){return '<div class="dots">'+qs.map((_,k)=>{const a=st.ans[k];
 function renderQ(){
  const q=qs[i];
  sheet.innerHTML=dots()+'<div class="meta"><span>Pregunta '+(i+1)+' de 5</span><span>'+esc(q.r)+'</span></div>'+
- '<p class="q">'+esc(q.q)+'</p><div class="opts">'+q.o.map((t,k)=>
- '<button class="opt" data-k="'+k+'"><span class="bub">'+L[k]+'</span><span>'+esc(t)+'</span></button>').join('')+'</div><div id="after"></div>';
+ '<p class="q">'+esc(q.q)+'</p><div class="opts">'+ord(dayIdx*10+i).map((k,p)=>
+ '<button class="opt" data-k="'+k+'"><span class="bub">'+L[p]+'</span><span>'+esc(q.o[k])+'</span></button>').join('')+'</div><div id="after"></div>';
  sheet.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
  shown=false;
 }
