@@ -83,12 +83,13 @@ footer{width:min(760px,100% - 2*max(5vw,16px));margin:0 auto;padding:0 0 40px;fo
  </div>
 </header>
 <div class="band"><main><section class="sheet" id="sheet" aria-live="polite"></section></main></div>
-<footer>Preguntas basadas en la Constitución Española, texto consolidado del BOE (última modificación: 20/05/2026). Recurso no oficial; para fines jurídicos, consulta el BOE. Tu racha se guarda solo en este navegador.</footer>
+<footer>Preguntas basadas en la Constitución Española, texto consolidado del BOE (última modificación: 20/05/2026). Recurso no oficial; para fines jurídicos, consulta el BOE. Tu racha se guarda solo en este navegador. Contamos visitas y partidas de forma anónima, sin cookies.</footer>
 <script>
 {
 const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSdJ9tY-yfBp0KndZmgSfqqx-FT2LyI5hbbTHYbvNR4ZI5uZOw/viewform';   // enlace al formulario de aviso (Tally / Google Forms)
 const SHARE_URL='https://retodelopositor.github.io/';  // enlace público del reto
 const START=new Date(2026,11,1);
+const LOG='https://docs.google.com/forms/d/e/1FAIpQLSeFnBG75cgqVZP0a4dccrg0Fe9qO-L7SAILGrgwpFw6yIbg7w/formResponse';
 const L='ABCD';
 const BANK=[
 [
@@ -138,6 +139,7 @@ const sheet=document.getElementById('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=new Date();today.setHours(0,0,0,0);
 const dayIdx=Math.max(0,Math.round((today-START)/864e5));
+function track(ev,hits){try{const fd=new URLSearchParams({'entry.1528114145':ev,'entry.1499669799':String(dayIdx+1),'entry.309034032':hits==null?'':String(hits)});fetch(LOG,{method:'POST',mode:'no-cors',body:fd}).catch(()=>{})}catch(e){}}
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const key=ymd(today);
 const qs=BANK[dayIdx%BANK.length];
@@ -170,12 +172,13 @@ function pick(k){
  sheet.querySelector('.dots').outerHTML=dots();
  document.getElementById('after').innerHTML='<div class="exp"><b>'+(good?'Correcto.':'No es esa.')+'</b>'+esc(q.e)+
  '<div class="ref">'+esc(q.r)+'</div></div><div class="row"><button class="btn" id="next">'+(i<4?'Siguiente pregunta':'Ver resultado')+'</button></div>';
- const nb=document.getElementById('next');nb.addEventListener('click',()=>{i++;i<5?renderQ():finish()});nb.focus();
+ const nb=document.getElementById('next');nb.addEventListener('click',()=>{i++;i<5?renderQ():finish(true)});nb.focus();
 }
-function finish(){
+function finish(played){
  if(meta.last!==key){meta.streak=(meta.last===yKey?meta.streak:0)+1;meta.last=key;store.set('reto-meta',meta)}
  document.getElementById('streak').textContent=meta.streak;
  const hits=st.ans.filter((a,k)=>a===qs[k].a).length;
+ if(played)track('partida',hits);
  const grid=st.ans.map((a,k)=>a===qs[k].a?'🟩':'🟥').join('');
  const msg=hits===5?'Pleno. Así se aprueba.':hits>=3?'Buen día. Repasa las que fallaste.':'Hoy toca repasar. Mañana, más.';
  sheet.innerHTML=dots()+'<div class="meta"><span>Reto nº '+(dayIdx+1)+'</span><span>Racha: '+dias(meta.streak)+'</span></div>'+
@@ -187,10 +190,12 @@ function finish(){
  document.getElementById('share').addEventListener('click',async()=>{
   const txt='Reto diario del opositor · Justicia nº'+(dayIdx+1)+'\n'+grid+' '+hits+'/5\nRacha: '+dias(meta.streak)+' 🔥'+(SHARE_URL?'\n'+SHARE_URL:'');
   const out=document.getElementById('copied');
+  track('compartir',hits);
   try{await navigator.clipboard.writeText(txt);out.textContent='Copiado. Pégalo en tu grupo de opositores.'}
   catch(e){out.textContent=txt}
  });
  document.getElementById('review').addEventListener('click',review);
+ const av=sheet.querySelector('.cta a');if(av)av.addEventListener('click',()=>track('aviso',hits));
  tick();
 }
 function review(){
@@ -198,12 +203,13 @@ function review(){
   return '<div class="exp"><b>'+(k+1)+'. '+esc(q.q)+'</b>'+(ok?'Acertaste: ':'Respondiste «'+esc(q.o[a])+'». Correcta: ')+
   '«'+esc(q.o[q.a])+'». '+esc(q.e)+'<div class="ref">'+esc(q.r)+'</div></div>'}).join('')+
   '<div class="row"><button class="btn" id="back">Volver al resultado</button></div>';
- document.getElementById('back').addEventListener('click',finish);
+ document.getElementById('back').addEventListener('click',()=>finish());
 }
 let timer;
 function tick(){clearInterval(timer);const up=()=>{const el=document.getElementById('cd');if(!el){clearInterval(timer);return}
  const n=new Date();const m=new Date(n);m.setHours(24,0,0,0);const s=Math.max(0,Math.floor((m-n)/1000));
  el.textContent=Math.floor(s/3600)+' h '+String(Math.floor(s%3600/60)).padStart(2,'0')+' min'};up();timer=setInterval(up,30000)}
+track('visita',null);
 i<5?renderQ():finish();
 }
 </script>
