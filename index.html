@@ -64,7 +64,7 @@ background:var(--seal);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;
 .score{font:800 clamp(48px,10vw,72px)/1 Archivo,sans-serif;margin:6px 0}
 .grid{font-size:28px;letter-spacing:4px;margin:4px 0 10px}
 .note{font-size:13px;color:var(--mute)}
-.cta{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.cta{margin-top:20px;padding:16px 18px;border:2px solid var(--seal);border-radius:12px;background:light-dark(#fbf3f4,#241519)}
 .cta h2{font-size:22px;margin-bottom:6px}
 footer{width:min(760px,100% - 2*max(5vw,16px));margin:0 auto;padding:0 0 40px;font-size:13px;color:var(--mute)}
 .hide{display:none}
@@ -226,10 +226,10 @@ function finish(played){
  const msg=hits===5?'Pleno. Así se aprueba.':hits>=3?'Buen día. Repasa las que fallaste.':'Hoy toca repasar. Mañana, más.';
  sheet.innerHTML=dots()+'<div class="meta"><span>Reto nº '+(dayIdx+1)+'</span><span>Racha: '+dias(meta.streak)+'</span></div>'+
  '<div class="score">'+hits+'/5</div><div class="grid" aria-label="'+hits+' aciertos de 5">'+grid+'</div><p>'+msg+'</p>'+
- '<div class="row"><button class="btn" id="share">Copiar resultado para compartir</button><button class="btn alt" id="review">Repasar respuestas</button></div>'+
- '<p class="note" id="copied"></p><p class="note">Nuevo reto en <span id="cd"></span>.</p>'+
- '<div class="cta"><h2>¿Quieres el temario completo así?</h2><p>Estoy preparando una app con test de todo el temario de Tramitación y Auxilio Judicial, actualizada en cuanto cambia una ley en el BOE.</p>'+
- (FORM_URL?'<a class="btn" href="'+esc(FORM_URL)+'" target="_blank" rel="noopener">Avísame cuando salga</a>':'<p class="note">El aviso de lanzamiento se abrirá muy pronto.</p>')+'</div>';
+ '<div class="cta"><h2>Acceso anticipado gratis</h2><p>Estoy preparando la app con test de todo el temario de Tramitación y Auxilio Judicial, actualizada en cuanto cambia una ley en el BOE. Quien se apunte ahora la probará gratis antes que nadie.</p>'+
+ (FORM_URL?'<a class="btn" href="'+esc(FORM_URL)+'" target="_blank" rel="noopener">Quiero probarla gratis</a>':'<p class="note">El aviso de lanzamiento se abrirá muy pronto.</p>')+'</div>'+
+ '<div class="row"><button class="btn alt" id="share">Copiar resultado para compartir</button><button class="btn alt" id="review">Repasar respuestas</button></div>'+
+ '<p class="note" id="copied"></p><p class="note">Nuevo reto en <span id="cd"></span>.</p>';
  document.getElementById('share').addEventListener('click',async()=>{
   const txt='Reto diario del opositor · Justicia nº'+(dayIdx+1)+'\n'+grid+' '+hits+'/5\nRacha: '+dias(meta.streak)+' 🔥'+(SHARE_URL?'\n'+SHARE_URL:'');
   const out=document.getElementById('copied');
