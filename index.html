@@ -229,7 +229,7 @@ function finish(played){
  '<div class="cta"><h2>Acceso anticipado gratis</h2><p>Estoy preparando la app con test de todo el temario de Tramitación y Auxilio Judicial, actualizada en cuanto cambia una ley en el BOE. Quien se apunte ahora la probará gratis antes que nadie.</p>'+
  (FORM_URL?'<a class="btn" href="'+esc(FORM_URL)+'" target="_blank" rel="noopener">Quiero probarla gratis</a>':'<p class="note">El aviso de lanzamiento se abrirá muy pronto.</p>')+'</div>'+
  '<div class="row"><button class="btn alt" id="share">Copiar resultado para compartir</button><button class="btn alt" id="review">Repasar respuestas</button></div>'+
- '<p class="note" id="copied"></p><p class="note">Nuevo reto en <span id="cd"></span>.</p>';
+ '<p class="note" id="copied"></p><p class="note">Nuevo reto en <span id="cd"></span>. <a id="tg" href="https://t.me/retodiariojusticia" target="_blank" rel="noopener">Recíbelo cada mañana en Telegram</a></p>';
  document.getElementById('share').addEventListener('click',async()=>{
   const txt='Reto diario del opositor · Justicia nº'+(dayIdx+1)+'\n'+grid+' '+hits+'/5\nRacha: '+dias(meta.streak)+' 🔥'+(SHARE_URL?'\n'+SHARE_URL:'');
   const out=document.getElementById('copied');
@@ -239,6 +239,7 @@ function finish(played){
  });
  document.getElementById('review').addEventListener('click',review);
  const av=sheet.querySelector('.cta a');if(av)av.addEventListener('click',()=>track('aviso',hits));
+ const tgl=document.getElementById('tg');if(tgl)tgl.addEventListener('click',()=>track('telegram',hits));
  tick();
 }
 function review(){
