@@ -66,6 +66,11 @@ background:var(--seal);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;
 .note{font-size:13px;color:var(--mute)}
 .cta{margin-top:20px;padding:16px 18px;border:2px solid var(--seal);border-radius:12px;background:light-dark(#fbf3f4,#241519)}
 .cta h2{font-size:22px;margin-bottom:6px}
+.note a{color:inherit;font-weight:600}
+.fb{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.fb label{display:block;font-weight:600;margin-bottom:8px}
+.fb textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit;resize:vertical}
+.fb .btn{margin-top:8px}
 footer{width:min(760px,100% - 2*max(5vw,16px));margin:0 auto;padding:0 0 40px;font-size:13px;color:var(--mute)}
 .hide{display:none}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
@@ -201,7 +206,7 @@ function dots(){return '<div class="dots">'+qs.map((_,k)=>{const a=st.ans[k];
  const c=a===undefined?(k===i?'now':''):(a===qs[k].a?'ok':'ko');return '<div class="dot '+c+'"></div>'}).join('')+'</div>'}
 function renderQ(){
  const q=qs[i];
- sheet.innerHTML=dots()+'<div class="meta"><span>Pregunta '+(i+1)+' de 5</span><span>'+esc(q.r)+'</span></div>'+
+ sheet.innerHTML=dots()+'<div class="meta"><span>Pregunta '+(i+1)+' de 5</span><span>Constitución</span></div>'+
  '<p class="q">'+esc(q.q)+'</p><div class="opts">'+ord(dayIdx*10+i).map((k,p)=>
  '<button class="opt" data-k="'+k+'"><span class="bub">'+L[p]+'</span><span>'+esc(q.o[k])+'</span></button>').join('')+'</div><div id="after"></div>';
  sheet.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.k)));
@@ -231,7 +236,7 @@ function finish(played){
  '<div class="cta"><h2>Acceso anticipado gratis</h2><p>Estoy preparando la app con test de todo el temario de Tramitación y Auxilio Judicial, actualizada en cuanto cambia una ley en el BOE. Quien se apunte ahora la probará gratis antes que nadie.</p>'+
  (FORM_URL?'<a class="btn" href="'+esc(FORM_URL)+'" target="_blank" rel="noopener">Quiero probarla gratis</a>':'<p class="note">El aviso de lanzamiento se abrirá muy pronto.</p>')+'</div>'+
  '<div class="row"><a class="btn alt" id="wa" href="https://wa.me/?text='+encodeURIComponent(shareTxt)+'" target="_blank" rel="noopener">Compartir por WhatsApp</a><button class="btn alt" id="share">Copiar resultado</button><button class="btn alt" id="review">Repasar respuestas</button></div>'+
- '<p class="note" id="copied"></p><p class="note">Nuevo reto en <span id="cd"></span>. <a id="tg" href="https://t.me/retodiariojusticia" target="_blank" rel="noopener">Recíbelo cada mañana en Telegram</a></p>';
+ '<p class="note" id="copied"></p>'+(store.get('reto-fb-'+key,false)?'':'<div class="fb" id="fb"><label for="fbt">¿Qué echas en falta para preparar el examen? <span class="note">(opcional y anónimo)</span></label><textarea id="fbt" rows="2" maxlength="300" placeholder="Ej.: más preguntas de la LOPJ, simulacros con tiempo…"></textarea><button class="btn alt" id="fbs">Enviar</button></div>')+'<p class="note">Nuevo reto en <span id="cd"></span>. <a id="tg" href="https://t.me/retodiariojusticia" target="_blank" rel="noopener">Recíbelo cada mañana en Telegram</a></p>';
  document.getElementById('share').addEventListener('click',async()=>{
   const txt=shareTxt;
   const out=document.getElementById('copied');
@@ -241,6 +246,8 @@ function finish(played){
  });
  document.getElementById('review').addEventListener('click',review);
  const av=sheet.querySelector('.cta a');if(av)av.addEventListener('click',()=>track('aviso',hits));
+ const fbs=document.getElementById('fbs');if(fbs)fbs.addEventListener('click',()=>{const t=document.getElementById('fbt').value.trim();if(!t)return;
+  track('opinion: '+t.slice(0,300),hits);store.set('reto-fb-'+key,true);document.getElementById('fb').innerHTML='<p class="note">Gracias. Lo leo todo y me ayuda a decidir qué preparar.</p>'});
  document.getElementById('wa').addEventListener('click',()=>track('whatsapp',hits));
  const tgl=document.getElementById('tg');if(tgl)tgl.addEventListener('click',()=>track('telegram',hits));
  tick();
