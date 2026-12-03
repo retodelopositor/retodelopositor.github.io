@@ -182,7 +182,8 @@ const sheet=document.getElementById('sheet');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=new Date();today.setHours(0,0,0,0);
 const dayIdx=Math.max(0,Math.round((today-START)/864e5));
-function track(ev,hits){try{const fd=new URLSearchParams({'entry.1528114145':ev,'entry.1499669799':String(dayIdx+1),'entry.309034032':hits==null?'':String(hits)});fetch(LOG,{method:'POST',mode:'no-cors',body:fd}).catch(()=>{})}catch(e){}}
+let yo=false;try{if(/[?&]yo=1\b/.test(location.search)){localStorage.setItem('reto-yo','1');history.replaceState(null,'',location.pathname)}yo=localStorage.getItem('reto-yo')==='1'}catch(e){}
+function track(ev,hits){if(yo)return;try{const fd=new URLSearchParams({'entry.1528114145':ev,'entry.1499669799':String(dayIdx+1),'entry.309034032':hits==null?'':String(hits)});fetch(LOG,{method:'POST',mode:'no-cors',body:fd}).catch(()=>{})}catch(e){}}
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const key=ymd(today);
 const qs=BANK[dayIdx%BANK.length];
@@ -223,15 +224,16 @@ function finish(played){
  const hits=st.ans.filter((a,k)=>a===qs[k].a).length;
  if(played)track('partida',hits);
  const grid=st.ans.map((a,k)=>a===qs[k].a?'🟩':'🟥').join('');
+ const shareTxt='Reto diario del opositor · Justicia nº'+(dayIdx+1)+'\n'+grid+' '+hits+'/5\nRacha: '+dias(meta.streak)+' 🔥'+(SHARE_URL?'\n'+SHARE_URL:'');
  const msg=hits===5?'Pleno. Así se aprueba.':hits>=3?'Buen día. Repasa las que fallaste.':'Hoy toca repasar. Mañana, más.';
  sheet.innerHTML=dots()+'<div class="meta"><span>Reto nº '+(dayIdx+1)+'</span><span>Racha: '+dias(meta.streak)+'</span></div>'+
  '<div class="score">'+hits+'/5</div><div class="grid" aria-label="'+hits+' aciertos de 5">'+grid+'</div><p>'+msg+'</p>'+
  '<div class="cta"><h2>Acceso anticipado gratis</h2><p>Estoy preparando la app con test de todo el temario de Tramitación y Auxilio Judicial, actualizada en cuanto cambia una ley en el BOE. Quien se apunte ahora la probará gratis antes que nadie.</p>'+
  (FORM_URL?'<a class="btn" href="'+esc(FORM_URL)+'" target="_blank" rel="noopener">Quiero probarla gratis</a>':'<p class="note">El aviso de lanzamiento se abrirá muy pronto.</p>')+'</div>'+
- '<div class="row"><button class="btn alt" id="share">Copiar resultado para compartir</button><button class="btn alt" id="review">Repasar respuestas</button></div>'+
+ '<div class="row"><a class="btn alt" id="wa" href="https://wa.me/?text='+encodeURIComponent(shareTxt)+'" target="_blank" rel="noopener">Compartir por WhatsApp</a><button class="btn alt" id="share">Copiar resultado</button><button class="btn alt" id="review">Repasar respuestas</button></div>'+
  '<p class="note" id="copied"></p><p class="note">Nuevo reto en <span id="cd"></span>. <a id="tg" href="https://t.me/retodiariojusticia" target="_blank" rel="noopener">Recíbelo cada mañana en Telegram</a></p>';
  document.getElementById('share').addEventListener('click',async()=>{
-  const txt='Reto diario del opositor · Justicia nº'+(dayIdx+1)+'\n'+grid+' '+hits+'/5\nRacha: '+dias(meta.streak)+' 🔥'+(SHARE_URL?'\n'+SHARE_URL:'');
+  const txt=shareTxt;
   const out=document.getElementById('copied');
   track('compartir',hits);
   try{await navigator.clipboard.writeText(txt);out.textContent='Copiado. Pégalo en tu grupo de opositores.'}
@@ -239,6 +241,7 @@ function finish(played){
  });
  document.getElementById('review').addEventListener('click',review);
  const av=sheet.querySelector('.cta a');if(av)av.addEventListener('click',()=>track('aviso',hits));
+ document.getElementById('wa').addEventListener('click',()=>track('whatsapp',hits));
  const tgl=document.getElementById('tg');if(tgl)tgl.addEventListener('click',()=>track('telegram',hits));
  tick();
 }
@@ -253,6 +256,7 @@ let timer;
 function tick(){clearInterval(timer);const up=()=>{const el=document.getElementById('cd');if(!el){clearInterval(timer);return}
  const n=new Date();const m=new Date(n);m.setHours(24,0,0,0);const s=Math.max(0,Math.floor((m-n)/1000));
  el.textContent=Math.floor(s/3600)+' h '+String(Math.floor(s%3600/60)).padStart(2,'0')+' min'};up();timer=setInterval(up,30000)}
+if(yo){const f=document.querySelector('footer');if(f)f.insertAdjacentHTML('beforeend',' <b>Modo propietaria: tus visitas no se cuentan.</b>')}
 track('visita',null);
 i<5?renderQ():finish();
 }
