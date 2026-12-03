@@ -231,21 +231,20 @@ function finish(played){
  if(meta.last!==key){const prev=meta.days==null?(meta.last?meta.streak:0):meta.days;meta.streak=(meta.last===yKey?meta.streak:0)+1;meta.days=prev+1;meta.last=key;store.set('reto-meta',meta)}
  document.getElementById('streak').textContent=meta.streak;
  const hits=st.ans.filter((a,k)=>a===qs[k].a).length;
- if(played){track('partida',hits);track('racha',meta.streak);if(meta.days>=2)track('vuelve',meta.days)}
+ if(played){sheet.scrollIntoView({block:'start'});track('partida',hits);track('racha',meta.streak);if(meta.days>=2)track('vuelve',meta.days)}
  const grid=st.ans.map((a,k)=>a===qs[k].a?'🟩':'🟥').join('');
  const shareTxt='Reto diario del opositor · Justicia nº'+(dayIdx+1)+'\n'+grid+' '+hits+'/5\nRacha: '+dias(meta.streak)+' 🔥'+(SHARE_URL?'\n'+SHARE_URL:'');
  const msg=hits===5?'Pleno. Así se aprueba.':hits>=3?'Buen día. Repasa las que fallaste.':'Hoy toca repasar. Mañana, más.';
  sheet.innerHTML=dots()+'<div class="meta"><span>Reto nº '+(dayIdx+1)+'</span><span>Racha: '+dias(meta.streak)+'</span></div>'+
  '<div class="score">'+hits+'/5</div><div class="grid" aria-label="'+hits+' aciertos de 5">'+grid+'</div><p>'+msg+'</p>'+
- '<div class="cta"><h2>¿Te ha servido? Imagina todo el temario así</h2><p>Estoy preparando la app completa para Auxilio, Tramitación y Gestión:</p><ul class="feat">'+
- '<li><b>Test de todo el temario</b>, no solo Constitución.</li>'+
- '<li><b>Siempre al día con el BOE:</b> si cambia una ley, cambian las preguntas. Ya incluye la reforma de mayo de 2026.</li>'+
- '<li><b>Cada pregunta con su artículo y explicación</b>, como aquí.</li>'+
- '<li><b>Repaso de tus fallos</b> y <b>simulacros tipo examen</b>.</li></ul>'+
- '<p><b>Acceso anticipado gratis:</b> quien se apunte ahora la prueba antes que nadie.</p>'+
- (FORM_URL?'<a class="btn" href="'+esc(FORM_URL)+'" target="_blank" rel="noopener">Quiero probarla gratis</a>':'<p class="note">El aviso de lanzamiento se abrirá muy pronto.</p>')+'<p class="note" style="margin:10px 0 0">Proyecto independiente, sin academia detrás. Tu email solo se usa para avisarte del lanzamiento y nunca se comparte.</p></div>'+
+ '<div class="cta"><h2>¿Te ha servido? Así será la app con todo el temario</h2><ul class="feat">'+
+ '<li><b>Todo el temario</b> de Auxilio, Tramitación y Gestión</li>'+
+ '<li><b>Al día con el BOE</b>, ya con la reforma de 2026</li>'+
+ '<li><b>Artículo y explicación</b> en cada pregunta</li>'+
+ '<li><b>Repaso de fallos</b> y simulacros tipo examen</li></ul>'+
+ (FORM_URL?'<a class="btn" href="'+esc(FORM_URL)+'" target="_blank" rel="noopener">Quiero probarla gratis</a>':'<p class="note">El aviso de lanzamiento se abrirá muy pronto.</p>')+'<p class="note" style="margin:10px 0 0">Los apuntados la prueban gratis antes que nadie. Proyecto independiente, sin academia detrás; tu email solo se usa para avisarte y nunca se comparte.</p></div>'+
  '<h2 class="sub">Comparte tu resultado</h2><div class="row"><a class="btn wa" id="wa" href="https://wa.me/?text='+encodeURIComponent(shareTxt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a><button class="btn alt" id="share">Copiar resultado</button></div><p class="note" id="copied"></p>'+'<h2 class="sub">No te pierdas el de mañana</h2><div class="row"><a class="btn tg" id="tg" href="https://t.me/retodiariojusticia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Recíbelo en Telegram</a></div><p class="note">Nuevo reto en <span id="cd"></span>.</p>'+'<div class="row"><button class="btn alt" id="review">Repasar respuestas</button>'+(dayIdx>0?'<button class="btn alt" id="prev">¿Quieres más? Haz el reto de ayer</button>':'')+'</div>'+
- (store.get('reto-fb-'+key,false)?'':'<details class="fb" id="fb"><summary>¿Echas algo en falta? Cuéntamelo</summary><label for="fbt">¿Qué te ayudaría a preparar el examen? <span class="note">(opcional y anónimo)</span></label><textarea id="fbt" rows="2" maxlength="300" placeholder="Ej.: más preguntas de la LOPJ, simulacros con tiempo…"></textarea><button class="btn alt" id="fbs">Enviar</button></details>');
+ (store.get('reto-fb-'+key,false)?'':'<details class="fb" id="fb"><summary>¿Echas algo en falta? Cuéntamelo</summary><label for="fbt" class="note">Opcional y anónimo.</label><textarea id="fbt" rows="2" maxlength="300" placeholder="Ej.: más preguntas de la LOPJ, simulacros con tiempo…"></textarea><button class="btn alt" id="fbs">Enviar</button></details>');
  document.getElementById('share').addEventListener('click',async()=>{
   const txt=shareTxt;
   const out=document.getElementById('copied');
