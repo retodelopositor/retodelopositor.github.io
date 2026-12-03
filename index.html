@@ -66,6 +66,7 @@ background:var(--seal);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;
 .note{font-size:13px;color:var(--mute)}
 .cta{margin-top:20px;padding:16px 18px;border:2px solid var(--seal);border-radius:12px;background:light-dark(#fbf3f4,#241519)}
 .cta h2{font-size:22px;margin-bottom:6px}
+.feat{margin:8px 0 10px;padding:0;list-style:none}.feat li{position:relative;padding-left:24px;margin:6px 0}.feat li::before{content:'✓';position:absolute;left:0;color:var(--seal);font-weight:800}
 .note a{color:inherit;font-weight:600}
 .fb{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .fb summary{cursor:pointer;font-weight:600}.fb label{display:block;font-weight:600;margin:10px 0 8px}
@@ -227,16 +228,21 @@ function pick(k){
  const nb=document.getElementById('next');nb.addEventListener('click',()=>{i++;i<5?renderQ():practice?endPractice():finish(true)});nb.focus();
 }
 function finish(played){
- if(meta.last!==key){meta.streak=(meta.last===yKey?meta.streak:0)+1;meta.last=key;store.set('reto-meta',meta)}
+ if(meta.last!==key){const prev=meta.days==null?(meta.last?meta.streak:0):meta.days;meta.streak=(meta.last===yKey?meta.streak:0)+1;meta.days=prev+1;meta.last=key;store.set('reto-meta',meta)}
  document.getElementById('streak').textContent=meta.streak;
  const hits=st.ans.filter((a,k)=>a===qs[k].a).length;
- if(played)track('partida',hits);
+ if(played){track('partida',hits);track('racha',meta.streak);if(meta.days>=2)track('vuelve',meta.days)}
  const grid=st.ans.map((a,k)=>a===qs[k].a?'🟩':'🟥').join('');
  const shareTxt='Reto diario del opositor · Justicia nº'+(dayIdx+1)+'\n'+grid+' '+hits+'/5\nRacha: '+dias(meta.streak)+' 🔥'+(SHARE_URL?'\n'+SHARE_URL:'');
  const msg=hits===5?'Pleno. Así se aprueba.':hits>=3?'Buen día. Repasa las que fallaste.':'Hoy toca repasar. Mañana, más.';
  sheet.innerHTML=dots()+'<div class="meta"><span>Reto nº '+(dayIdx+1)+'</span><span>Racha: '+dias(meta.streak)+'</span></div>'+
  '<div class="score">'+hits+'/5</div><div class="grid" aria-label="'+hits+' aciertos de 5">'+grid+'</div><p>'+msg+'</p>'+
- '<div class="cta"><h2>Acceso anticipado gratis</h2><p>Estoy preparando la app con test de todo el temario de Tramitación, Auxilio Judicial y Gestión Procesal, actualizada en cuanto cambia una ley en el BOE. Quien se apunte ahora la probará gratis antes que nadie.</p>'+
+ '<div class="cta"><h2>¿Te ha servido? Imagina todo el temario así</h2><p>Estoy preparando la app completa para Auxilio, Tramitación y Gestión:</p><ul class="feat">'+
+ '<li><b>Test de todo el temario</b>, no solo Constitución.</li>'+
+ '<li><b>Siempre al día con el BOE:</b> si cambia una ley, cambian las preguntas. Ya incluye la reforma de mayo de 2026.</li>'+
+ '<li><b>Cada pregunta con su artículo y explicación</b>, como aquí.</li>'+
+ '<li><b>Repaso de tus fallos</b> y <b>simulacros tipo examen</b>.</li></ul>'+
+ '<p><b>Acceso anticipado gratis:</b> quien se apunte ahora la prueba antes que nadie.</p>'+
  (FORM_URL?'<a class="btn" href="'+esc(FORM_URL)+'" target="_blank" rel="noopener">Quiero probarla gratis</a>':'<p class="note">El aviso de lanzamiento se abrirá muy pronto.</p>')+'<p class="note" style="margin:10px 0 0">Proyecto independiente, sin academia detrás. Tu email solo se usa para avisarte del lanzamiento y nunca se comparte.</p></div>'+
  '<h2 class="sub">Comparte tu resultado</h2><div class="row"><a class="btn wa" id="wa" href="https://wa.me/?text='+encodeURIComponent(shareTxt)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg>WhatsApp</a><button class="btn alt" id="share">Copiar resultado</button></div><p class="note" id="copied"></p>'+'<h2 class="sub">No te pierdas el de mañana</h2><div class="row"><a class="btn tg" id="tg" href="https://t.me/retodiariojusticia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Recíbelo en Telegram</a></div><p class="note">Nuevo reto en <span id="cd"></span>.</p>'+'<div class="row"><button class="btn alt" id="review">Repasar respuestas</button>'+(dayIdx>0?'<button class="btn alt" id="prev">¿Quieres más? Haz el reto de ayer</button>':'')+'</div>'+
  (store.get('reto-fb-'+key,false)?'':'<details class="fb" id="fb"><summary>¿Echas algo en falta? Cuéntamelo</summary><label for="fbt">¿Qué te ayudaría a preparar el examen? <span class="note">(opcional y anónimo)</span></label><textarea id="fbt" rows="2" maxlength="300" placeholder="Ej.: más preguntas de la LOPJ, simulacros con tiempo…"></textarea><button class="btn alt" id="fbs">Enviar</button></details>');
