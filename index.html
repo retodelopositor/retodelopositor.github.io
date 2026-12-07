@@ -56,6 +56,7 @@ font:600 13px Inter,sans-serif;color:var(--mute)}
 .opt:disabled{cursor:default}
 .exp{margin-top:16px;padding:14px 16px;border-radius:10px;background:light-dark(#f5f3f7,#221d29);font-size:15px}
 .exp b{display:block;margin-bottom:2px}
+.exp .key{font-weight:600}.exp .trap{display:block;margin-top:8px;padding-left:10px;border-left:3px solid var(--seal)}
 .ref{font-size:13px;color:var(--mute);margin-top:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;border:0;
 background:var(--seal);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
@@ -223,7 +224,7 @@ function pick(k){
   if(n===q.a)b.classList.add('ok');else if(n===k)b.classList.add('ko')});
  const good=k===q.a;
  sheet.querySelector('.dots').outerHTML=dots();
- document.getElementById('after').innerHTML='<div class="exp"><b>'+(good?'Correcto.':'No es esa.')+'</b>'+esc(q.e)+
+ document.getElementById('after').innerHTML='<div class="exp"><b>'+(good?'Correcto.':'No es esa.')+'</b>'+fmtE(q.e)+
  '<div class="ref">'+esc(q.r)+'</div></div><div class="row"><button class="btn" id="next">'+(i<4?'Siguiente pregunta':'Ver resultado')+'</button></div>';
  const nb=document.getElementById('next');nb.addEventListener('click',()=>{i++;i<5?renderQ():practice?endPractice():finish(true)});nb.focus();
 }
@@ -273,6 +274,14 @@ function endPractice(){const h=st.ans.filter((a,k)=>a===qs[k].a).length;
  sheet.innerHTML=dots()+'<div class="meta"><span>Reto de ayer</span><span>Práctica (no cuenta para la racha)</span></div><div class="score">'+h+'/5</div><p>'+(h===5?'Pleno también ayer.':'Repasa las explicaciones y mañana, más.')+'</p>'+
  '<div class="row"><button class="btn" id="home">Volver a mi resultado de hoy</button></div>';
  document.getElementById('home').addEventListener('click',()=>{practice=false;seedDay=dayIdx;qs=BANK[dayIdx%BANK.length];st=saved;i=5;finish();scrollTo(0,0)})}
+function fmtE(e){
+ const m=e.match(/^(.{40,}?(?<![Aa]rt|\d|S|M)\.)\s(?=[A-ZÁÉÍÓÚÑ«])/);
+ let key=m?m[1]:e, rest=m?e.slice(m[0].length):'';
+ const t=rest.search(/(La trampa|Ojo|No confundir|Para no confundir|Excepción)/);
+ let body=rest, trap='';
+ if(t>=0){body=rest.slice(0,t).trim();trap=rest.slice(t).trim()}
+ return '<span class="key">'+esc(key)+'</span>'+(body?' '+esc(body):'')+(trap?'<span class="trap">'+esc(trap)+'</span>':'');
+}
 let timer;
 function tick(){clearInterval(timer);const up=()=>{const el=document.getElementById('cd');if(!el){clearInterval(timer);return}
  const n=new Date();const m=new Date(n);m.setHours(24,0,0,0);const s=Math.max(0,Math.floor((m-n)/1000));
