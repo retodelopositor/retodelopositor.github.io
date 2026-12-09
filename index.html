@@ -73,6 +73,7 @@ background:var(--seal);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;
 .fb summary{cursor:pointer;font-weight:600}.fb label{display:block;font-weight:600;margin:10px 0 8px}
 .fb textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;font:inherit;resize:vertical}
 .fb .btn{margin-top:8px}
+.streakbox{margin:12px 0 4px;padding:12px 14px;border-radius:10px;background:light-dark(#fff4e5,#2a2014)}.streakbox b{display:block}
 .btn svg{width:20px;height:20px;margin-right:8px;flex:none}
 .btn.wa{background:#0f7a3f;color:#fff}.btn.tg{background:#1d6fa5;color:#fff}
 .sub{font-size:17px;margin:22px 0 -8px}
@@ -205,7 +206,9 @@ let i=st.ans.length,shown=false;
 document.getElementById('dayNo').textContent=dayIdx+1;
 const dias=n=>n+(n===1?' día':' días');
 const yest=new Date(today);yest.setDate(yest.getDate()-1);const yKey=ymd(yest);
-if(meta.last!==key&&meta.last!==yKey)meta.streak=0;
+let frzUsed=0,earned=false;
+if(meta.last&&meta.last!==key&&meta.last!==yKey){const gap=Math.round((new Date(key+'T12:00')-new Date(meta.last+'T12:00'))/864e5)-1;const f=meta.frz||0;
+ if(meta.streak>0&&gap>=1&&gap<=f){meta.frz=f-gap;frzUsed=gap;meta.last=yKey;store.set('reto-meta',meta);track('comodin',gap)}else{meta.streak=0;meta.frz=0}}
 document.getElementById('streak').textContent=meta.streak;
 function dots(){return '<div class="dots">'+qs.map((_,k)=>{const a=st.ans[k];
  const c=a===undefined?(k===i?'now':''):(a===qs[k].a?'ok':'ko');return '<div class="dot '+c+'"></div>'}).join('')+'</div>'}
@@ -229,15 +232,19 @@ function pick(k){
  const nb=document.getElementById('next');nb.addEventListener('click',()=>{i++;i<5?renderQ():practice?endPractice():finish(true)});nb.focus();
 }
 function finish(played){
- if(meta.last!==key){const prev=meta.days==null?(meta.last?meta.streak:0):meta.days;meta.streak=(meta.last===yKey?meta.streak:0)+1;meta.days=prev+1;meta.last=key;store.set('reto-meta',meta)}
+ if(meta.last!==key){const prev=meta.days==null?(meta.last?meta.streak:0):meta.days;meta.streak=(meta.last===yKey?meta.streak:0)+1;meta.days=prev+1;meta.last=key;if(meta.streak%7===0&&(meta.frz||0)<2){meta.frz=(meta.frz||0)+1;earned=true}store.set('reto-meta',meta)}
  document.getElementById('streak').textContent=meta.streak;
  const hits=st.ans.filter((a,k)=>a===qs[k].a).length;
  if(played){sheet.scrollIntoView({block:'start'});track('partida',hits);track('racha',meta.streak);if(meta.days>=2)track('vuelve',meta.days)}
  const grid=st.ans.map((a,k)=>a===qs[k].a?'🟩':'🟥').join('');
  const shareTxt='Reto diario del opositor · Justicia nº'+(dayIdx+1)+'\n'+grid+' '+hits+'/5\nRacha: '+dias(meta.streak)+' 🔥'+(SHARE_URL?'\n'+SHARE_URL:'');
+ const HITOS=[3,7,14,21,30,50,100],nextH=HITOS.find(h=>h>meta.streak),fz=meta.frz||0;
+ const banner=(frzUsed?'<div class="streakbox">🧊 Has usado '+(frzUsed===1?'un comodín':frzUsed+' comodines')+' y tu racha sigue viva.</div>':'')+
+  (played&&HITOS.includes(meta.streak)?'<div class="streakbox"><b>🔥 ¡'+dias(meta.streak)+' seguidos!</b>'+(earned?' Has ganado un comodín 🧊: si un día no puedes jugar, tu racha no se pierde.':'')+'</div>':(earned?'<div class="streakbox">🧊 Has ganado un comodín: si un día no puedes jugar, tu racha no se pierde.</div>':''))+
+  '<p class="note">'+(nextH?'Próximo hito: '+dias(nextH)+' (te faltan '+(nextH-meta.streak)+'). ':'')+'Comodines: '+fz+' 🧊 · ganas uno cada 7 días seguidos (máx. 2).</p>';
  const msg=hits===5?'Pleno. Así se aprueba.':hits>=3?'Buen día. Repasa las que fallaste.':'Hoy toca repasar. Mañana, más.';
  sheet.innerHTML=dots()+'<div class="meta"><span>Reto nº '+(dayIdx+1)+'</span><span>Racha: '+dias(meta.streak)+'</span></div>'+
- '<div class="score">'+hits+'/5</div><div class="grid" aria-label="'+hits+' aciertos de 5">'+grid+'</div><p>'+msg+'</p>'+
+ '<div class="score">'+hits+'/5</div><div class="grid" aria-label="'+hits+' aciertos de 5">'+grid+'</div><p>'+msg+'</p>'+banner+
  '<div class="cta"><h2>¿Te ha servido? Así será la app con todo el temario</h2><ul class="feat">'+
  '<li><b>Todo el temario</b> de Auxilio, Tramitación y Gestión</li>'+
  '<li><b>Al día con el BOE</b>, ya con la reforma de 2026</li>'+
